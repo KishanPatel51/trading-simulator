@@ -1,38 +1,326 @@
-.App {
+/* --- GLOBAL THEME & RESET --- */
+:root {
+  --bg-dark: #0b0f1a;
+  --bg-card: #161b2c;
+  --bg-input: #0f172a;
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --primary-blue: #38bdf8;
+  --success-green: #10b981;
+  --danger-red: #ef4444;
+  --accent-purple: #818cf8;
+  --border-color: #1e293b;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--bg-dark);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* --- AUTHENTICATION PAGE (STRICT CENTERING) --- */
+.auth-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at center, #1e293b 0%, var(--bg-dark) 100%);
+  padding: 20px;
+}
+
+.auth-card {
+  background-color: var(--bg-card);
+  padding: 40px;
+  border-radius: 28px;
+  width: 100%;
+  max-width: 400px;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
+  border: 1px solid var(--border-color);
   text-align: center;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+.logo-badge {
+  display: inline-block;
+  background: var(--primary-blue);
+  color: white;
+  padding: 4px 12px;
+  border-radius: 8px;
+  font-size: 10px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 20px;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+.auth-header h2 {
+  margin: 0 0 10px;
+  font-size: 28px;
+  font-weight: 800;
+  color: #fff;
 }
 
-.App-header {
-  background-color: #282c34;
+.auth-header p {
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 1.5;
+  margin-bottom: 30px;
+}
+
+.input-field {
+  text-align: left;
+  margin-bottom: 20px;
+}
+
+.input-field label {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-secondary);
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.input-field input {
+  width: 100%;
+  padding: 14px 16px;
+  background: var(--bg-input);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  color: white;
+  font-size: 15px;
+  box-sizing: border-box;
+  transition: all 0.2s;
+}
+
+.input-field input:focus {
+  outline: none;
+  border-color: var(--primary-blue);
+  box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.15);
+}
+
+.primary-button {
+  background: linear-gradient(135deg, var(--accent-purple), var(--primary-blue));
+  color: white;
+  border: none;
+  padding: 14px;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s, opacity 0.2s;
+}
+
+.primary-button:hover { opacity: 0.9; }
+.primary-button:active { transform: scale(0.98); }
+.full-width { width: 100%; }
+
+.error-message {
+  margin-top: 15px;
+  background: rgba(239, 68, 68, 0.1);
+  color: var(--danger-red);
+  padding: 10px;
+  border-radius: 8px;
+  font-size: 13px;
+  border: 1px solid rgba(239, 68, 68, 0.2);
+}
+
+.auth-footer {
+  margin-top: 25px;
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.text-link {
+  background: none;
+  border: none;
+  color: var(--primary-blue);
+  font-weight: 700;
+  cursor: pointer;
+  margin-left: 6px;
+  padding: 0;
+}
+
+.text-link:hover { text-decoration: underline; }
+
+/* --- DASHBOARD LAYOUT --- */
+.app-layout {
   min-height: 100vh;
+  padding: 30px 20px;
+}
+
+.main-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 40px;
+}
+
+.brand-logo h1 {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 900;
+  background: linear-gradient(90deg, var(--primary-blue), var(--accent-purple));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.brand-logo p { margin: 5px 0 0; color: var(--text-secondary); font-size: 13px; }
+
+.nav-actions { display: flex; gap: 12px; align-items: center; }
+
+.asset-select {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+  padding: 8px 12px;
+  border-radius: 10px;
+  font-size: 13px;
+  outline: none;
+}
+
+.ghost-button, .danger-button {
+  padding: 10px 18px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.ghost-button { background: var(--bg-card); border: 1px solid var(--border-color); color: var(--text-secondary); }
+.ghost-button.active { border-color: var(--primary-blue); color: var(--primary-blue); background: rgba(56, 189, 248, 0.05); }
+.danger-button { background: transparent; border: 1px solid var(--border-color); color: var(--danger-red); }
+.danger-button:hover { background: var(--danger-red); color: white; border-color: var(--danger-red); }
+
+/* STATS DASHBOARD */
+.stats-dashboard {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.stat-box {
+  background: var(--bg-card);
+  padding: 24px;
+  border-radius: 20px;
+  border: 1px solid var(--border-color);
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.stat-box small { text-transform: uppercase; font-size: 11px; letter-spacing: 1px; color: var(--text-secondary); font-weight: 700; }
+.stat-box h2 { margin: 10px 0 0; font-size: 28px; font-weight: 800; font-family: 'JetBrains Mono', monospace; }
+
+.text-primary { color: var(--primary-blue); }
+.text-success { color: var(--success-green); }
+.text-accent { color: var(--accent-purple); }
+
+/* TRADING VIEW MAIN GRID */
+.trading-view {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 25px;
+}
+
+.chart-container {
+  background: var(--bg-input);
+  border: 1px solid var(--border-color);
+  border-radius: 24px;
+  padding: 24px;
+  height: 520px;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
 }
 
-.App-link {
-  color: #61dafb;
+.chart-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+.chart-header h3 { margin: 0; font-size: 16px; font-weight: 700; }
+
+.legend-pills { display: flex; gap: 10px; }
+.pill { padding: 4px 10px; border-radius: 20px; font-size: 10px; font-weight: 800; text-transform: uppercase; background: var(--bg-card); border: 1px solid var(--border-color); color: var(--text-secondary); }
+.pill.doji { color: #fbbf24; }
+.pill.hammer { color: var(--success-green); }
+.pill.bull { color: var(--success-green); background: rgba(16, 185, 129, 0.1); }
+.pill.bear { color: var(--danger-red); background: rgba(239, 68, 68, 0.1); }
+
+.chart-view { flex: 1; position: relative; }
+.chart-grid { stroke: rgba(255,255,255,0.05); stroke-dasharray: 4; }
+.y-axis { position: absolute; top: 0; right: 0; bottom: 0; display: flex; flex-direction: column; color: var(--text-secondary); font-size: 11px; font-family: monospace; padding: 10px 0; }
+
+/* SIDEBAR */
+.trading-sidebar { display: flex; flex-direction: column; gap: 20px; }
+.action-panel, .signals-panel { background: var(--bg-card); padding: 24px; border-radius: 20px; border: 1px solid var(--border-color); }
+h4 { margin: 0 0 20px; font-size: 13px; text-transform: uppercase; color: var(--text-secondary); font-weight: 800; }
+
+.state-toggle { width: 100%; padding: 12px; border-radius: 12px; border: none; font-weight: 800; cursor: pointer; margin-bottom: 15px; transition: all 0.2s; }
+.state-toggle.running { background: rgba(245, 158, 11, 0.1); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.3); }
+.state-toggle.paused { background: rgba(16, 185, 129, 0.1); color: var(--success-green); border: 1px solid rgba(16, 185, 129, 0.3); }
+
+/* --- UPDATED BUTTON ANIMATIONS --- */
+.btn-group { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+.buy-btn, .sell-btn { 
+  padding: 12px; 
+  border-radius: 10px; 
+  border: none; 
+  font-weight: 800; 
+  cursor: pointer; 
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.buy-btn { background: var(--success-green); color: white; }
+.sell-btn { background: var(--danger-red); color: white; }
+
+.buy-btn:hover:not(:disabled) { background: #0ea5e9; box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3); }
+.sell-btn:hover:not(:disabled) { background: #dc2626; box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3); }
+
+.buy-btn:active:not(:disabled), .sell-btn:active:not(:disabled) { 
+  transform: scale(0.95); 
+}
+
+.buy-btn:disabled, .sell-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+
+/* --- TOAST NOTIFICATION ANIMATION --- */
+.trade-toast {
+  text-align: center;
+  font-size: 12px;
+  font-weight: 700;
+  margin-top: 10px;
+  animation: slideUpFade 0.3s ease-out forwards;
+}
+
+.trade-toast.success { color: var(--success-green); }
+
+@keyframes slideUpFade {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* MISC */
+.signal-feed { display: flex; flex-direction: column; gap: 12px; }
+.signal-item { background: var(--bg-input); padding: 14px; border-radius: 12px; border-left: 4px solid var(--border-color); }
+.signal-item.bullish { border-left-color: var(--success-green); }
+.signal-item.bearish { border-left-color: var(--danger-red); }
+.signal-item.neutral { border-left-color: #fbbf24; }
+.signal-top { display: flex; justify-content: space-between; margin-bottom: 5px; }
+.badge { font-size: 9px; font-weight: 900; background: rgba(255,255,255,0.05); padding: 2px 6px; border-radius: 4px; }
+.signal-item p { margin: 0; font-size: 11px; color: var(--text-secondary); line-height: 1.4; }
+
+.full-loader { height: 100vh; display: flex; align-items: center; justify-content: center; background: var(--bg-dark); }
+.loader-ring { width: 40px; height: 40px; border: 4px solid rgba(56, 189, 248, 0.1); border-top-color: var(--primary-blue); border-radius: 50%; animation: spin 1s linear infinite; }
+
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes pulse { 0% { transform: scale(1); opacity: 0.6; } 50% { transform: scale(1.5); opacity: 1; } 100% { transform: scale(1); opacity: 0.6; } }
+.pulse-dot { animation: pulse 2s infinite ease-in-out; }
+
+@media (max-width: 900px) {
+  .trading-view { grid-template-columns: 1fr; }
 }
