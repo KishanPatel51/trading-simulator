@@ -21,7 +21,7 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* --- AUTHENTICATION PAGE (STRICT CENTERING) --- */
+/* --- AUTHENTICATION PAGE  --- */
 .auth-container {
   min-height: 100vh;
   display: flex;
@@ -264,7 +264,7 @@ h4 { margin: 0 0 20px; font-size: 13px; text-transform: uppercase; color: var(--
 .state-toggle.running { background: rgba(245, 158, 11, 0.1); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.3); }
 .state-toggle.paused { background: rgba(16, 185, 129, 0.1); color: var(--success-green); border: 1px solid rgba(16, 185, 129, 0.3); }
 
-/* --- UPDATED BUTTON ANIMATIONS --- */
+/* --- BUTTON ANIMATIONS --- */
 .btn-group { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
 .buy-btn, .sell-btn { 

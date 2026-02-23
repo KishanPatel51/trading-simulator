@@ -30,7 +30,7 @@ function AuthPage() {
         await createUserWithEmailAndPassword(auth, email, password);
       }
     } catch (err) {
-      // Check the specific Firebase error code and show a friendly message
+    
       if (err.code === 'auth/invalid-credential' || err.code === 'auth/user-not-found') {
         setError("You don't have an account or the password is wrong. Please register first!");
       } else if (err.code === 'auth/email-already-in-use') {
@@ -38,7 +38,6 @@ function AuthPage() {
       } else if (err.code === 'auth/weak-password') {
         setError("Password is too weak. Please use at least 6 characters.");
       } else {
-        // Fallback for any other random errors
         setError("Something went wrong. Please try again.");
       }
     }
@@ -93,7 +92,7 @@ function AuthPage() {
   );
 }
 
-// --- TASK 6: ADVANCED ANALYTICS ENGINES ---
+//ADVANCED ANALYTICS ENGINES ---
 const calculateSMA = (data, period = 10) => {
   return data.map((d, i, arr) => {
     if (i < period - 1) return { ...d, sma: null };
@@ -228,7 +227,7 @@ export default function App() {
     crypto: { label: "Bitcoin (BTC)", data: [{ x: Date.now(), o: 60000, h: 61000, l: 59500, c: 60500 }] }
   });
 
-  // Task 5: Advanced Portfolio State
+  //Advanced Portfolio State
   const [cash, setCash] = useState(100000);
   const [holdings, setHoldings] = useState({
     stock: { qty: 0, totalCost: 0 },
@@ -254,7 +253,6 @@ export default function App() {
       if (docSnap.exists()) {
         const data = docSnap.data();
         setCash(data.cash ?? 100000);
-        // Fallback for older databases that used 'shares'
         if (data.holdings) {
           setHoldings(data.holdings);
         } else if (data.shares) {
@@ -265,7 +263,7 @@ export default function App() {
     return () => unsubscribe();
   }, [user]);
 
-  // Market Simulation Loop
+
   useEffect(() => {
     if (!running) return;
     const interval = setInterval(() => {
@@ -288,7 +286,6 @@ export default function App() {
     return () => clearInterval(interval);
   }, [running]);
 
-  // Apply Analytics calculations to active dataset
   const processedData = useMemo(() => {
     let data = assets[activeAsset].data;
     data = calculateSMA(data, 10);
@@ -305,7 +302,7 @@ export default function App() {
   const cryptoValue = holdings.crypto.qty * (assets.crypto.data[assets.crypto.data.length - 1].c);
   const portfolioValue = cash + stockValue + cryptoValue;
 
-  // Task 5: Advanced Buying Logic
+  //  Advanced Buying Logic
   const handleBuy = async () => {
     const qty = Number(tradeQuantity);
     const cost = currentPrice * qty;
@@ -331,7 +328,7 @@ export default function App() {
     }
   };
 
-  // Task 5: Advanced Selling Logic
+  // Advanced Selling Logic
   const handleSell = async () => {
     const qty = Number(tradeQuantity);
     const currentAsset = holdings[activeAsset];
@@ -377,7 +374,7 @@ export default function App() {
               <option value="crypto">Bitcoin (Crypto)</option>
             </select>
             
-            {/* Task 6 Toggles */}
+            
             <button className={`ghost-button ${showSMA ? 'active' : ''}`} onClick={() => setShowSMA(!showSMA)}>
               {showSMA ? "Hide SMA" : "Show SMA"}
             </button>
